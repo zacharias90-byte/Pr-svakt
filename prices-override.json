@@ -2,10 +2,10 @@
   "sources": [
     {
       "source": "Thomsen",
-      "gassoil": "12.20",
+      "gassoil": "11.95",
       "diesel": null,
       "bensin": null,
-      "updatedAt": "27/11/2026"
+      "updatedAt": "01/12/2026"
     },
     {
       "source": "Magn",
@@ -22,5 +22,5 @@
       "updatedAt": "27/11/2026"
     }
   ],
-  "updatedAt": "2026-12-01T01:40:57.936Z"
+  "updatedAt": "2026-12-01T13:31:41.155Z"
 }

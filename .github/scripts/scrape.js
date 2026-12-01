@@ -3,8 +3,8 @@ const fs = require('fs');
 
 // Fallback-prisir um ein kelda ikki svarar (dagford 27/11/2026)
 const KNOWN = {
-  thomsen: { gassoil: '12.20', diesel: null, bensin: null, date: '27/11/2026' },
-  magn: { gassoil: '13.213', diesel: '15.86', bensin: '15.00', date: '21/11/2026' },
+  thomsen: { gassoil: '11.95', diesel: null, bensin: null, date: '01/12/2026' },
+  magn: { gassoil: '12.900', diesel: '15.56', bensin: '14.69', date: '28/11/2026' },
   effo: { gassoil: '12.900', diesel: '15.56', bensin: '14.69', date: '27/11/2026' }
 };
 
