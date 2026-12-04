@@ -5,7 +5,7 @@ const fs = require('fs');
 const KNOWN = {
   thomsen: { gassoil: '11.95', diesel: null, bensin: null, date: '01/12/2026' },
   magn: { gassoil: '12.900', diesel: '15.56', bensin: '14.69', date: '28/11/2026' },
-  effo: { gassoil: '12.900', diesel: '15.56', bensin: '14.69', date: '27/11/2026' }
+  effo: { gassoil: '12.650', diesel: '15.27', bensin: '14.38', date: '04/12/2026' }
 };
 
 const EN_MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
@@ -75,23 +75,20 @@ async function scrapeMagn() {
 // Effo: gassolja er skrivaÃ° sum kr fyri 1000 L.
 async function scrapeEffo() {
   const html = await get('https://www.effo.fo/prisir/');
-  if (!html) return null;
-  const grab = (label) => {
-    const i = html.indexOf(label);
-    if (i < 0) return null;
-    const m = html.slice(i, i + 500).match(/(\d[\d.]*(?:,\d+)?)\s*(?:kr|KR)/i);
-    return m ? m[1] : null;
-  };
-  const toNum = (s) => { if (s == null) return null; s = String(s).replace(/\./g, '').replace(',', '.'); const n = parseFloat(s); return isNaN(n) ? null : n; };
-  let b = toNum(grab('Bensin 95 E10'));
-  let d = toNum(grab('>Diesel<'));
-  let g = toNum(grab('>Gassolja<'));
-  if (g != null && g > 1000) g = g / 1000; // Effo skrivar gassolju sum kr fyri 1000 L
-  if (!sane(g) || !sane(d) || !sane(b)) return null;
-  let date = KNOWN.effo.date;
-  const months = { januar: '01', februar: '02', mars: '03', apríl: '04', april: '04', mai: '05', juni: '06', juli: '07', august: '08', septembur: '09', september: '09', oktober: '10', november: '11', desembur: '12', desember: '12' };
-  const dm = html.match(/(\d{1,2})\.\s*(januar|februar|mars|apr[ií]l|mai|juni|juli|august|septemb[eu]r|oktober|november|desemb[eu]r)\s*(\d{4})/i);
-  if (dm) { const mo = months[dm[2].toLowerCase()]; if (mo) date = String(dm[1]).padStart(2, '0') + '/' + mo + '/' + dm[3]; }
+    const faroeToNum = s => parseFloat(String(s).replace(/\./g,'').replace(',','.'));
+  const mB = html.match(/<td>\s*Bensin 95 E10\s*<\/td>\s*<td>\s*([\d.,]+)\s*KR/i);
+  const mD = html.match(/<td>\s*Diesel\s*<\/td>\s*<td>\s*([\d.,]+)\s*KR/i);
+  const mG = html.match(/<td>\s*Gassolja\s*<\/td>\s*<td>\s*([\d.,]+)\s*KR/i);
+  let b = mB ? faroeToNum(mB[1]) : null;
+  let d = mD ? faroeToNum(mD[1]) : null;
+  let g = mG ? faroeToNum(mG[1]) : null;
+  if (g != null && g > 100) g = g / 1000;
+  const MONTHS = {januar:1,februar:2,mars:3,"apríl":4,april:4,mai:5,juni:6,juli:7,august:8,september:9,septembur:9,oktober:10,november:11,desember:12,desembur:12};
+  const dm = html.match(/(\d{1,2})\.\s*(januar|februar|mars|apríl|april|mai|juni|juli|august|septembur|september|oktober|november|desembur|desember)\s*(20\d\d)/i);
+  let date = (typeof KNOWN!=="undefined" && KNOWN.effo && KNOWN.effo.date) || null;
+  if (dm) { const mo = MONTHS[dm[2].toLowerCase()]; if (mo) date = String(dm[1]).padStart(2,"0") + "/" + String(mo).padStart(2,"0") + "/" + dm[3]; }
+  const ok = v => typeof v === "number" && isFinite(v) && v >= 5 && v <= 25;
+  if (!ok(g) || !ok(d) || !ok(b)) return KNOWN.effo;
   return { gassoil: g.toFixed(3), diesel: d.toFixed(2), bensin: b.toFixed(2), date: date };
 }
 
