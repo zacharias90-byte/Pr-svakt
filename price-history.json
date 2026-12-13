@@ -5080,5 +5080,26 @@
       }
     },
     "time": "2026-12-12T21:55:36.254Z"
+  },
+  {
+    "date": "2026-12-13",
+    "prices": {
+      "effo": {
+        "bensin": "14.25",
+        "diesel": "15.14",
+        "gassoil": "12.525"
+      },
+      "magn": {
+        "bensin": "14.25",
+        "diesel": "15.14",
+        "gassoil": "12.525"
+      },
+      "thomsen": {
+        "bensin": null,
+        "diesel": null,
+        "gassoil": "11.70"
+      }
+    },
+    "time": "2026-12-13T12:58:39.440Z"
   }
 ]
