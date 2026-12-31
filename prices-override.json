@@ -9,9 +9,9 @@
     },
     {
       "source": "Magn",
-      "gassoil": "12.525",
-      "diesel": "15.14",
-      "bensin": "14.25",
+      "gassoil": "12.275",
+      "diesel": "14.91",
+      "bensin": "13.98",
       "updatedAt": "11/12/2026"
     },
     {
@@ -22,5 +22,5 @@
       "updatedAt": "30/12/2026"
     }
   ],
-  "updatedAt": "2026-12-30T23:27:52.522Z"
+  "updatedAt": "2026-12-31T05:54:31.548Z"
 }
